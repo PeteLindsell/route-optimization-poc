@@ -1,0 +1,9 @@
+# Local development environment variables for Wrangler
+# Copy this file to .dev.vars and fill in your values
+# This file is used when running: wrangler pages dev
+
+GOOGLE_CLOUD_PROJECT_ID=your-project-id
+GOOGLE_SERVICE_ACCOUNT_EMAIL=your-service-account@your-project.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY=your-base64-encoded-private-key
+
+# Note: .dev.vars should be added to .gitignore (already done)

@@ -1,0 +1,12 @@
+# Cloudflare Pages configuration
+name = "route-optimization-poc-479816"
+compatibility_date = "2024-01-01"
+
+# Pages configuration
+pages_build_output_dir = "dist"
+
+# Environment variables (set these in Cloudflare dashboard)
+# These are just placeholders - actual values should be set in Cloudflare Pages settings
+[env.production.vars]
+# VITE_GOOGLE_CLOUD_PROJECT_ID = "your-project-id"
+# VITE_GOOGLE_MAPS_API_KEY = "your-api-key"

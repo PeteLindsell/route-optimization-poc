@@ -1,0 +1,369 @@
+Outside last year it was extraordinary Eden there is a but when she found out I was hello alright all good cool yes yeah Half an hour we talked this morning with some patches of frost particularly northern areas got lots of dry weather this afternoon with some sunshine lifting here in Scotland Wales with rain end of the day heading we've got on way to the risk of flooding South Wales issue warning Wales flooding expected rain Wales Wales Scotland Focus on the risk of flooding across the south of Wales with the rain Down of the day Miles an hour onion so much# Implementation Plan
+
+- [x] 1. Initialize project with Vite, React, and dependencies
+  - Create Vite project with React and TypeScript template
+  - Install dependencies: TanStack Form, Tailwind CSS, Google Maps libraries
+  - Configure Tailwind CSS with Vite
+  - Set up project structure (components, services, types directories)
+  - Create basic App component shell
+  - _Requirements: 8.1, 8.2, 8.3, 8.4_
+
+- [x] 2. Implement core data types and models
+  - Define TypeScript interfaces for Vehicle, DeliveryStop, Route, and API types
+  - Create type definitions for Google Route Optimization API request/response
+  - _Requirements: 1.1, 3.1, 5.1_
+
+- [x] 3. Build API key input component
+  - [x] 3.1 Create ApiKeyInput component with masked input field
+    - Implement password-type input with Tailwind styling
+    - Add state management for API key
+    - _Requirements: 4.1, 4.3_
+  - [ ]* 3.2 Write property test for API key masking
+    - **Feature: route-optimization-poc, Property 14: API key masking**
+    - **Validates: Requirements 4.3**
+  - [ ]* 3.3 Write property test for API key storage
+    - **Feature: route-optimization-poc, Property 13: API key storage and retrieval**
+    - **Validates: Requirements 4.1, 4.4**
+
+- [x] 4. Build vehicle management component
+  - [x] 4.1 Create VehicleForm component with TanStack Form
+    - Implement form with capacity input field
+    - Add validation for positive numeric values
+    - Create add vehicle button and handler
+    - _Requirements: 1.1, 1.2_
+  - [x] 4.2 Implement vehicle list display with delete functionality
+    - Display all vehicles with their capacities
+    - Add delete button for each vehicle
+    - _Requirements: 1.3, 1.4_
+  - [ ]* 4.3 Write property test for vehicle addition
+    - **Feature: route-optimization-poc, Property 1: Vehicle addition grows list**
+    - **Validates: Requirements 1.1, 1.2**
+  - [ ]* 4.4 Write property test for invalid capacity rejection
+    - **Feature: route-optimization-poc, Property 2: Invalid vehicle capacity rejection**
+    - **Validates: Requirements 1.5**
+  - [ ]* 4.5 Write property test for vehicle removal
+    - **Feature: route-optimization-poc, Property 3: Vehicle removal shrinks list**
+    - **Validates: Requirements 1.3**
+  - [ ]* 4.6 Write property test for vehicle list display
+    - **Feature: route-optimization-poc, Property 4: Vehicle list display completeness**
+    - **Validates: Requirements 1.4**
+
+- [x] 5. Build start point input component
+  - [x] 5.1 Create StartPointInput component
+    - Implement text input with validation
+    - Add required field validation for non-empty input
+    - _Requirements: 2.1, 2.2_
+  - [ ]* 5.2 Write property test for start point storage
+    - **Feature: route-optimization-poc, Property 5: Start point storage**
+    - **Validates: Requirements 2.1**
+  - [ ]* 5.3 Write property test for empty start point rejection
+    - **Feature: route-optimization-poc, Property 6: Empty start point rejection**
+    - **Validates: Requirements 2.2**
+
+- [x] 6. Build delivery stops management component
+  - [x] 6.1 Create DeliveryStopsForm component with TanStack Form
+    - Implement form with address, weight, and duration fields
+    - Add validation for required fields and positive numbers
+    - Create add stop button and handler
+    - _Requirements: 3.1, 3.2, 3.3_
+  - [x] 6.2 Implement delivery stops list display with delete functionality
+    - Display all stops with address, weight, and duration
+    - Add delete button for each stop
+    - _Requirements: 3.4, 3.6_
+  - [ ]* 6.3 Write property test for delivery stop addition
+    - **Feature: route-optimization-poc, Property 8: Delivery stop addition completeness**
+    - **Validates: Requirements 3.1**
+  - [ ]* 6.4 Write property test for positive numeric validation
+    - **Feature: route-optimization-poc, Property 9: Positive numeric validation for weights and durations**
+    - **Validates: Requirements 3.2, 3.3**
+  - [ ]* 6.5 Write property test for delivery stop removal
+    - **Feature: route-optimization-poc, Property 10: Delivery stop removal**
+    - **Validates: Requirements 3.4**
+  - [ ]* 6.6 Write property test for incomplete stop rejection
+    - **Feature: route-optimization-poc, Property 11: Incomplete stop rejection**
+    - **Validates: Requirements 3.5**
+  - [ ]* 6.7 Write property test for stops display completeness
+    - **Feature: route-optimization-poc, Property 12: Delivery stops display completeness**
+    - **Validates: Requirements 3.6**
+
+- [-] 7. Implement geocoding service
+  - [x] 7.1 Create geocoding service module
+    - Implement function to convert address to lat/lng using Google Geocoding API
+    - Add error handling for invalid addresses
+    - Handle API key in requests
+    - _Requirements: 2.3, 5.1_
+  - [ ]* 7.2 Write unit tests for geocoding service
+    - Test successful geocoding
+    - Test error handling for invalid addresses
+    - _Requirements: 2.3_
+
+- [x] 8. Implement route optimization service
+  - [x] 8.1 Create OptimizationService module
+    - Implement function to build Fleet Routing API request payload
+    - Convert vehicles, start point, and stops to API format
+    - Geocode all addresses before building payload
+    - _Requirements: 5.1_
+  - [x] 8.2 Implement API request function
+    - Create HTTP POST request to Google Route Optimization API
+    - Include API key in request
+    - Handle loading state
+    - _Requirements: 4.4, 5.1, 5.4_
+  - [x] 8.3 Implement response parser
+    - Parse API response and extract routes
+    - Convert API format to application Route model
+    - Handle API errors with specific error messages
+    - _Requirements: 5.2, 5.3_
+  - [ ]* 8.4 Write property test for request payload completeness
+    - **Feature: route-optimization-poc, Property 15: Optimization request payload completeness**
+    - **Validates: Requirements 5.1**
+  - [ ]* 8.5 Write property test for start point propagation
+    - **Feature: route-optimization-poc, Property 7: Start point propagation to all vehicles**
+    - **Validates: Requirements 2.3**
+  - [ ]* 8.6 Write property test for API response parsing
+    - **Feature: route-optimization-poc, Property 16: API response parsing**
+    - **Validates: Requirements 5.2**
+  - [ ]* 8.7 Write unit tests for error handling
+    - Test 401 authentication error
+    - Test network error handling
+    - _Requirements: 5.3_
+
+- [x] 9. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 10. Build optimization trigger and state management
+  - [x] 10.1 Create optimize button component
+    - Add button to trigger optimization
+    - Implement validation to check API key, vehicles, and stops exist
+    - Display validation errors if requirements not met
+    - _Requirements: 4.2, 5.1_
+  - [x] 10.2 Implement optimization workflow in App component
+    - Connect optimize button to OptimizationService
+    - Manage loading state during API call
+    - Store optimized routes in state
+    - Display success or error messages
+    - _Requirements: 5.4, 5.5_
+  - [ ]* 10.3 Write property test for loading state
+    - **Feature: route-optimization-poc, Property 17: Loading state during optimization**
+    - **Validates: Requirements 5.4**
+
+- [x] 11. Implement Google Maps URL generator
+  - [x] 11.1 Create URL generation utility
+    - Implement function to build Google Maps URL with waypoints
+    - Include start point and all stops in correct sequence
+    - Format URL with proper encoding
+    - _Requirements: 7.1, 7.4_
+  - [ ]* 11.2 Write property test for URL generation
+    - **Feature: route-optimization-poc, Property 21: Google Maps URL generation**
+    - **Validates: Requirements 7.1, 7.4**
+
+- [x] 12. Build route links component
+  - [x] 12.1 Create RouteLinks component
+    - Display list of routes with vehicle IDs
+    - Show Google Maps link for each route
+    - Implement copy-to-clipboard functionality
+    - Display confirmation message after copy
+    - _Requirements: 7.2, 7.3_
+  - [ ]* 12.2 Write property test for clipboard copy
+    - **Feature: route-optimization-poc, Property 22: Clipboard copy functionality**
+    - **Validates: Requirements 7.2**
+  - [ ]* 12.3 Write property test for copy confirmation
+    - **Feature: route-optimization-poc, Property 23: Copy confirmation feedback**
+    - **Validates: Requirements 7.3**
+
+- [x] 13. Implement map display component
+  - [x] 13.1 Set up Google Maps JavaScript API integration
+    - Add Google Maps script to index.html
+    - Create MapDisplay component wrapper
+    - Initialize map with default center and zoom
+    - _Requirements: 6.1_
+  - [x] 13.2 Implement route rendering on map
+    - Display start point marker
+    - Render polylines for each route with distinct colors
+    - Add markers for each delivery stop
+    - Implement auto-zoom to fit all routes
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [ ]* 13.3 Write property test for route display completeness
+    - **Feature: route-optimization-poc, Property 18: Route display completeness**
+    - **Validates: Requirements 6.1, 6.3**
+  - [ ]* 13.4 Write property test for distinct route visualization
+    - **Feature: route-optimization-poc, Property 19: Distinct route visualization**
+    - **Validates: Requirements 6.2**
+  - [ ]* 13.5 Write property test for multiple routes rendering
+    - **Feature: route-optimization-poc, Property 20: Multiple routes simultaneous rendering**
+    - **Validates: Requirements 6.4**
+
+- [x] 14. Integrate all components in App
+  - [x] 14.1 Wire up all components in main App
+    - Arrange components in logical layout with Tailwind
+    - Connect state between components
+    - Implement conditional rendering (show map only after optimization)
+    - Add responsive design considerations
+    - _Requirements: 8.4_
+  - [ ]* 14.2 Write integration test for complete workflow
+    - Test end-to-end flow from input to route display
+    - _Requirements: 5.5, 6.1_
+
+- [x] 15. Add error handling and user feedback
+  - Implement error boundaries for React components
+  - Add toast notifications or alert components for errors
+  - Improve validation error messages
+  - Add loading spinners and progress indicators
+  - _Requirements: 5.3, 5.4_
+
+- [x] 16. Polish UI and styling
+  - Refine Tailwind styling for all components
+  - Ensure consistent spacing and typography
+  - Add responsive design for mobile devices
+  - Improve form layouts and button styles
+  - Add helpful placeholder text and labels
+  - _Requirements: 8.4_
+
+- [ ] 17. Prepare for Cloudflare Pages deployment
+  - [ ] 17.1 Create build configuration
+    - Verify Vite build output is in dist directory
+    - Test production build locally
+    - Create _redirects file if needed for SPA routing
+    - _Requirements: 8.5_
+  - [ ]* 17.2 Verify static deployment compatibility
+    - Confirm all API calls are client-side
+    - Ensure no server-side dependencies
+    - _Requirements: 8.6_
+
+- [ ] 18. Final checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 19. Create README with setup and deployment instructions
+  - Document how to obtain Google API key
+  - List required API services (Route Optimization, Geocoding, Maps JavaScript)
+  - Provide local development instructions
+  - Include Cloudflare Pages deployment steps
+  - Add usage instructions for the application
+  - _Requirements: 8.5_
+
+- [x] 20. Implement local storage service for form data persistence
+  - [x] 20.1 Create localStorage utility module
+    - Implement functions to save and load form data
+    - Add error handling for quota exceeded and corrupted data
+    - Implement data validation on load
+    - _Requirements: 9.1, 9.2, 9.4_
+  - [x] 20.2 Integrate localStorage with App component
+    - Load form data on component mount
+    - Save form data on state changes with debouncing
+    - Handle missing localStorage gracefully
+    - _Requirements: 9.1, 9.2, 9.3_
+  - [ ]* 20.3 Write property test for form data persistence
+    - **Feature: route-optimization-poc, Property 24: Form data persistence**
+    - **Validates: Requirements 9.1, 9.2**
+  - [ ]* 20.4 Write property test for form data updates
+    - **Feature: route-optimization-poc, Property 25: Form data update persistence**
+    - **Validates: Requirements 9.3**
+
+- [x] 21. Implement geocoding cache
+  - [x] 21.1 Add caching to geocoding service
+    - Implement cache check before API calls
+    - Store successful geocoding results in localStorage
+    - Add cache key structure with address as key
+    - Do not cache failed geocoding attempts
+    - _Requirements: 10.1, 10.2, 10.4_
+  - [x] 21.2 Update optimization service to use cached geocoding
+    - Check cache before geocoding addresses
+    - Use cached coordinates in API requests
+    - _Requirements: 10.3_
+  - [ ]* 21.3 Write property test for geocoding cache storage
+    - **Feature: route-optimization-poc, Property 26: Geocoding cache storage**
+    - **Validates: Requirements 10.1**
+  - [ ]* 21.4 Write property test for cache hit behavior
+    - **Feature: route-optimization-poc, Property 27: Geocoding cache hit avoids API call**
+    - **Validates: Requirements 10.2**
+  - [ ]* 21.5 Write property test for cached geocoding usage
+    - **Feature: route-optimization-poc, Property 28: Cached geocoding used in optimization**
+    - **Validates: Requirements 10.3**
+
+- [x] 22. Add vehicle name field
+  - [x] 22.1 Update Vehicle model and VehicleForm component
+    - Add optional name field to Vehicle interface
+    - Update form to include name input
+    - Update vehicle list display to show names
+    - Display default identifier when name is missing
+    - _Requirements: 13.1, 13.2, 13.3_
+  - [x] 22.2 Update route display to use vehicle names
+    - Update RouteLinks component to show vehicle names
+    - Update MapDisplay to use vehicle names in markers and labels
+    - _Requirements: 13.4_
+  - [ ]* 22.3 Write property test for optional vehicle name
+    - **Feature: route-optimization-poc, Property 37: Vehicle name optional acceptance**
+    - **Validates: Requirements 13.1**
+  - [ ]* 22.4 Write property test for vehicle name display
+    - **Feature: route-optimization-poc, Property 38: Vehicle name display**
+    - **Validates: Requirements 13.2**
+  - [ ]* 22.5 Write property test for default identifier
+    - **Feature: route-optimization-poc, Property 39: Vehicle default identifier**
+    - **Validates: Requirements 13.3**
+  - [ ]* 22.6 Write property test for vehicle names in routes
+    - **Feature: route-optimization-poc, Property 40: Vehicle names in route display**
+    - **Validates: Requirements 13.4**
+
+- [ ] 23. Implement delivery stop editing
+  - [ ] 23.1 Add edit mode to DeliveryStopsForm component
+    - Add edit button for each stop
+    - Implement edit state management
+    - Populate form fields with stop data when editing
+    - _Requirements: 11.1_
+  - [ ] 23.2 Implement save and cancel for stop editing
+    - Validate edited data with same rules as adding stops
+    - Update stop in list on save
+    - Restore original data on cancel
+    - _Requirements: 11.2, 11.3, 11.4_
+  - [ ]* 23.3 Write property test for stop edit display
+    - **Feature: route-optimization-poc, Property 29: Delivery stop edit display**
+    - **Validates: Requirements 11.1**
+  - [ ]* 23.4 Write property test for stop edit validation
+    - **Feature: route-optimization-poc, Property 30: Delivery stop edit validation consistency**
+    - **Validates: Requirements 11.2**
+  - [ ]* 23.5 Write property test for stop save
+    - **Feature: route-optimization-poc, Property 31: Delivery stop save updates list**
+    - **Validates: Requirements 11.3**
+  - [ ]* 23.6 Write property test for stop cancel
+    - **Feature: route-optimization-poc, Property 32: Delivery stop cancel restores original**
+    - **Validates: Requirements 11.4**
+
+- [ ] 24. Implement vehicle editing
+  - [ ] 24.1 Add edit mode to VehicleForm component
+    - Add edit button for each vehicle
+    - Implement edit state management
+    - Populate form fields with vehicle data when editing
+    - _Requirements: 12.1_
+  - [ ] 24.2 Implement save and cancel for vehicle editing
+    - Validate edited data with same rules as adding vehicles
+    - Update vehicle in list on save
+    - Restore original data on cancel
+    - _Requirements: 12.2, 12.3, 12.4_
+  - [ ]* 24.3 Write property test for vehicle edit display
+    - **Feature: route-optimization-poc, Property 33: Vehicle edit display**
+    - **Validates: Requirements 12.1**
+  - [ ]* 24.4 Write property test for vehicle edit validation
+    - **Feature: route-optimization-poc, Property 34: Vehicle edit validation consistency**
+    - **Validates: Requirements 12.2**
+  - [ ]* 24.5 Write property test for vehicle save
+    - **Feature: route-optimization-poc, Property 35: Vehicle save updates list**
+    - **Validates: Requirements 12.3**
+  - [ ]* 24.6 Write property test for vehicle cancel
+    - **Feature: route-optimization-poc, Property 36: Vehicle cancel restores original**
+    - **Validates: Requirements 12.4**
+
+- [ ] 25. Move Google Cloud Project ID to environment variables
+  - [ ] 25.1 Create .env.example file with VITE_GOOGLE_CLOUD_PROJECT_ID
+    - Document the required environment variable
+    - Add instructions for local development
+    - _Requirements: 14.1, 14.2_
+  - [ ] 25.2 Update code to read Project ID from environment
+    - Replace hardcoded Project ID with import.meta.env.VITE_GOOGLE_CLOUD_PROJECT_ID
+    - Add error handling for missing environment variable
+    - Display clear error message if Project ID is not configured
+    - _Requirements: 14.1, 14.2, 14.3_
+  - [ ]* 25.3 Write property test for Project ID usage
+    - **Feature: route-optimization-poc, Property 41: Project ID from environment**
+    - **Validates: Requirements 14.3**
+
+- [ ] 26. Final checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
