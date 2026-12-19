@@ -28,8 +28,10 @@ npm install -g wrangler
 wrangler login
 
 # Build and deploy (first time)
+# Run from the repository root so Wrangler can upload functions/.
+# This Pages project's production branch is "production", not the Git branch "main".
 npm run build
-wrangler pages deploy dist --project-name=route-optimizer
+wrangler pages deploy dist --project-name=route-optimization-poc-479816 --branch=production
 
 # Set environment variables (paste values from .dev.vars)
 wrangler pages secret put GOOGLE_CLOUD_PROJECT_ID
@@ -38,28 +40,22 @@ wrangler pages secret put GOOGLE_PRIVATE_KEY
 
 # Redeploy to activate the secrets
 npm run build
-wrangler pages deploy dist --project-name=route-optimizer
+wrangler pages deploy dist --project-name=route-optimization-poc-479816 --branch=production
 ```
 
 **Important:** Environment variables/secrets only apply to new deployments. After setting them, you must redeploy.
 
+A production deploy prints `Compiled Worker successfully` and `Uploading Functions bundle`. If Wrangler also prints a `Deployment alias URL`, the upload went to Preview.
+
 ### Option B: Using Cloudflare Dashboard
 
-1. Go to [Cloudflare Pages](https://dash.cloudflare.com/pages)
-2. Click "Create a project"
-3. Connect your GitHub repository
-4. Configure build:
-   - Build command: `npm run build`
-   - Build output: `dist`
-5. Add environment variables (Settings → Environment Variables):
-   - `GOOGLE_CLOUD_PROJECT_ID`
-   - `GOOGLE_SERVICE_ACCOUNT_EMAIL`
-   - `GOOGLE_PRIVATE_KEY`
-6. Deploy
+Dashboard Direct Upload does not compile the `functions/` directory, so `/api/optimize` will not work. Use Wrangler instead.
+
+This project is already a Direct Upload project and cannot be switched to Git integration.
 
 ## Step 3: Test
 
-Visit your site at `https://your-project.pages.dev`
+Visit your site at `https://route-optimization-poc-479816.pages.dev`
 
 1. Enter a Google Maps API key
 2. Add vehicles and stops
@@ -84,6 +80,14 @@ Visit your site at `https://your-project.pages.dev`
 **Function timeout**
 - Reduce number of delivery stops
 - Upgrade to Cloudflare Pages Pro for longer timeout
+
+**Optimize Routes returns 405**
+- Confirm the production deployment Functions tab is not empty
+- Redeploy from the repository root with `wrangler pages deploy dist --project-name=route-optimization-poc-479816 --branch=production`
+
+**Deploy is labeled Preview**
+- This project's Cloudflare production branch is `production`
+- Redeploy with `--branch=production`
 
 ## Environment Variables Reference
 

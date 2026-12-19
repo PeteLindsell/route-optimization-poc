@@ -24,6 +24,10 @@ Open `http://localhost:8788` and enter your Google Maps API key in the UI.
 
 ## 2️⃣ Deploy to Cloudflare Pages
 
+This Pages project is a Direct Upload project. Its Cloudflare production branch is `production`, which is a Pages setting rather than a Git branch. The Git branch is `main`.
+
+Deploy from the repository root so Wrangler can find `functions/`. Pass `--branch=production` or the upload becomes a Preview and production stays unchanged.
+
 ```bash
 # Install Wrangler
 npm install -g wrangler
@@ -31,9 +35,9 @@ npm install -g wrangler
 # Login to Cloudflare
 wrangler login
 
-# Build and deploy
+# Build and deploy to production
 npm run build
-wrangler pages deploy dist --project-name=route-optimization-poc-479816
+wrangler pages deploy dist --project-name=route-optimization-poc-479816 --branch=production
 
 # Set environment variables (one-time, paste values from .dev.vars)
 wrangler pages secret put GOOGLE_CLOUD_PROJECT_ID
@@ -42,12 +46,16 @@ wrangler pages secret put GOOGLE_PRIVATE_KEY
 
 # Redeploy to activate the secrets
 npm run build
-wrangler pages deploy dist --project-name=route-optimization-poc-479816
+wrangler pages deploy dist --project-name=route-optimization-poc-479816 --branch=production
 ```
+
+A successful production deploy prints `Compiled Worker successfully` and `Uploading Functions bundle`, and it does not print a `Deployment alias URL`.
 
 Your site will be live at `https://route-optimization-poc-479816.pages.dev`
 
 **Important:** Secrets only apply to new deployments. After setting secrets, you must redeploy.
+
+Dashboard drag-and-drop uploads of `dist` do not include Pages Functions. Use Wrangler for deploys that need `/api/optimize`.
 
 ## Getting a Google Maps API Key
 
@@ -76,6 +84,12 @@ Users need their own Google Maps API key:
 
 **Deployment: "Authentication failed"**
 → Verify environment variables in Cloudflare dashboard match your `.dev.vars` file
+
+**Optimize routes returns 405**
+→ The production deployment is missing Pages Functions. Redeploy from the repository root with `--branch=production` and confirm the Functions tab is not empty.
+
+**Deploy succeeded but the UI labels it Preview**
+→ The upload used Git branch `main`. Redeploy with `--branch=production`.
 
 ## Files
 
