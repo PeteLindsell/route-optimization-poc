@@ -294,6 +294,8 @@ export function parseOptimizationResponse(
               address: deliveryStop.address,
               arrivalTime: visit.startTime,
               departureTime: visit.startTime, // Use startTime as departure isn't provided
+              weight: deliveryStop.weight,
+              duration: deliveryStop.duration,
               location,
             });
           }

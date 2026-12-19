@@ -17,6 +17,8 @@ export interface RouteStop {
   address: string;
   arrivalTime?: string;
   departureTime?: string;
+  weight?: number;
+  duration?: number;
   location: {
     lat: number;
     lng: number;

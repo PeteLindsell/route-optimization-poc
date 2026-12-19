@@ -129,6 +129,12 @@ Manages delivery stop configuration using TanStack Form.
 - Validation for required fields and positive numbers
 - List display with address, weight, duration, and edit/delete actions
 - Cancel editing to restore original values
+- CSV import of delivery stops using a header row of `address`, `weight`, and `duration`
+- Successful imports append to the existing stop list
+- Any invalid row, missing header, or parse failure rejects the whole file and leaves existing stops unchanged
+- Visible example of the expected CSV import format, including quoted addresses that contain commas
+- Downloadable example CSV at `/example-delivery-stops.csv`
+- Remove all stops action that clears the delivery stops list
 
 ### 6. GeocodingService
 
@@ -197,16 +203,39 @@ Renders optimized routes on an interactive map.
 
 ### 9. RouteLinks Component
 
-Generates and displays copyable Google Maps links.
+Generates and displays a copyable Google Maps link for a single vehicle route. The link is rendered inside that vehicle's Route Details card.
 
 **Props:**
-- `routes: Route[]`
+- `route: Route`
+- `startPoint: string`
 
 **Features:**
-- Generate Google Maps URL for each route
+- Generate Google Maps URL for the route
 - Copy-to-clipboard functionality
 - Visual confirmation on copy
-- Display route summary with vehicle name and stop count
+- Clickable Google Maps URL
+
+### 9a. CSV Utilities
+
+Client-side helpers for delivery-stop import and route-detail export.
+
+**Functions:**
+
+```typescript
+function parseDeliveryStopsCsv(csvText: string): DeliveryStop[]
+function buildRouteDetailsCsv(options: {
+  routes: Route[];
+  vehicles: Vehicle[];
+  startPoint: string;
+}): string
+function downloadCsv(filename: string, csvText: string): void
+```
+
+**Responsibilities:**
+- Parse RFC 4180-style CSV, including quoted fields that contain commas
+- Require the import headers `address`, `weight`, and `duration`
+- Reject the entire import if any row is invalid
+- Export one row per assigned stop with start point, vehicle name, stop sequence, address, weight, duration, arrival time, route distance, route duration, and the vehicle Google Maps link
 
 ### 10. LocalStorage Service
 
@@ -264,6 +293,8 @@ interface RouteStop {
   address: string;
   arrivalTime?: string;
   departureTime?: string;
+  weight?: number;
+  duration?: number;
   location: {
     lat: number;
     lng: number;
@@ -686,7 +717,7 @@ Environment variables: None required (API key provided by user)
 2. **Route Constraints**: Add time windows, vehicle-specific constraints
 3. **Cost Optimization**: Configure optimization objectives (minimize distance vs time)
 4. **Route Editing**: Allow manual adjustment of route assignments
-5. **Export Functionality**: Export routes to CSV or PDF
+5. **Export Functionality**: Export routes to PDF
 6. **Multi-Day Planning**: Support planning across multiple days
 7. **Real-Time Tracking**: Integrate with GPS tracking for live updates
 8. **Backend Integration**: Add server-side API key management for production use

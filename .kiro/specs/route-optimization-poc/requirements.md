@@ -50,6 +50,7 @@ This document specifies the requirements for a proof-of-concept web application 
 4. WHEN a user removes a delivery stop THEN the Route Optimization Application SHALL delete that stop from the configuration
 5. WHEN a user attempts to add a stop with missing required fields THEN the Route Optimization Application SHALL prevent the addition and display validation errors
 6. WHEN a user views the delivery stops list THEN the Route Optimization Application SHALL display all stops with their addresses, weights, and durations
+7. WHEN a user chooses remove all stops THEN the Route Optimization Application SHALL delete every delivery stop from the configuration
 
 ### Requirement 4
 
@@ -173,3 +174,39 @@ This document specifies the requirements for a proof-of-concept web application 
 1. WHEN the application initializes THEN the Route Optimization Application SHALL read the Google Cloud Project ID from environment variables
 2. WHEN the Project ID is missing THEN the Route Optimization Application SHALL display an error message indicating the missing configuration
 3. WHEN API requests require the Project ID THEN the Route Optimization Application SHALL use the value from environment variables
+
+### Requirement 15
+
+**User Story:** As a logistics planner, I want to import delivery stops from a CSV file, so that I can add many stops without entering each one by hand.
+
+#### Acceptance Criteria
+
+1. WHEN a user imports a CSV file THEN the Route Optimization Application SHALL accept a header row with the columns `address`, `weight`, and `duration`
+2. WHEN a CSV file is imported successfully THEN the Route Optimization Application SHALL append the imported stops to the existing delivery stops list
+3. WHEN a CSV row has a missing address, a non-positive weight, or a non-positive duration THEN the Route Optimization Application SHALL reject the whole file and leave the existing stops unchanged
+4. WHEN a CSV file is missing a required header, is empty, or cannot be parsed THEN the Route Optimization Application SHALL reject the file and display an error
+5. WHEN imported stops are added THEN the Route Optimization Application SHALL apply the same validation rules used when adding a stop manually
+6. WHEN the delivery stops section is displayed THEN the Route Optimization Application SHALL show an example of the expected CSV import format
+7. WHEN the delivery stops section is displayed THEN the Route Optimization Application SHALL provide a downloadable example CSV file
+
+### Requirement 16
+
+**User Story:** As a logistics planner, I want to export calculated route details to CSV, so that I can share stop order, route totals, and navigation links outside the application.
+
+#### Acceptance Criteria
+
+1. WHEN optimized routes are displayed THEN the Route Optimization Application SHALL provide a control to export the route details as a CSV file
+2. WHEN routes are exported THEN the Route Optimization Application SHALL write one row per assigned delivery stop
+3. WHEN routes are exported THEN the Route Optimization Application SHALL include start point, vehicle name, stop sequence, stop address, stop weight, stop duration, arrival time, route distance, route duration, and the Google Maps navigation link for that vehicle
+4. WHEN a route has a Google Maps navigation link THEN the Route Optimization Application SHALL include that same link on every exported row for the vehicle
+
+### Requirement 17
+
+**User Story:** As a logistics planner, I want each vehicle's Google Maps link shown with its route details, so that I can copy navigation instructions without a separate links section.
+
+#### Acceptance Criteria
+
+1. WHEN optimized routes are displayed THEN the Route Optimization Application SHALL show each vehicle's Google Maps link inside that vehicle's Route Details card
+2. WHEN a user clicks copy for a route link THEN the Route Optimization Application SHALL copy the Google Maps link to the clipboard and display a confirmation
+3. WHEN Route Details are displayed THEN the Route Optimization Application SHALL present the Google Maps link as a clickable URL
+4. WHEN optimized routes are displayed THEN the Route Optimization Application SHALL omit the separate Google Maps Navigation Links section

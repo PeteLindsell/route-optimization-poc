@@ -17,6 +17,16 @@ npm run dev:full
 
 Open `http://localhost:8788` and enter your Google Maps API key in the UI.
 
+Delivery stops can be added manually or imported from a CSV file. An example file is included at `public/example-delivery-stops.csv`:
+
+```csv
+address,weight,duration
+"59 Hamilton Terrace, London NW8 9UL",10,20
+"76-114 Epsom Rd, London E6 3BU",20,15
+```
+
+After optimization, route details can be exported to CSV, including each vehicle's Google Maps link.
+
 **What the setup script does:**
 - Creates Google Cloud service account
 - Generates credentials
@@ -95,6 +105,8 @@ Users need their own Google Maps API key:
 
 - `setup-local-dev.sh` - Setup script for local development
 - `functions/api/optimize.ts` - Cloudflare Function (OAuth + API calls)
+- `src/utils/csv.ts` - Delivery stop CSV import and route details CSV export
+- `public/example-delivery-stops.csv` - Example delivery stops CSV for import
 - `.dev.vars` - Local environment variables (gitignored)
 
 ## License

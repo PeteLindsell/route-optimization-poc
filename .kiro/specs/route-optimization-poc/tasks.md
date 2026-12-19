@@ -367,3 +367,46 @@ Outside last year it was extraordinary Eden there is a but when she found out I 
 
 - [ ] 26. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 27. Implement delivery stop CSV import
+  - [x] 27.1 Add CSV parsing for delivery stops
+    - Require a header row with `address`, `weight`, and `duration`
+    - Parse quoted fields that contain commas
+    - Apply the same validation rules as manual stop entry
+    - Reject the whole file if any row is invalid
+    - _Requirements: 15.1, 15.3, 15.4, 15.5_
+  - [x] 27.2 Add CSV import controls to DeliveryStopsForm
+    - Allow the user to choose a CSV file
+    - Append successfully imported stops to the existing list
+    - Display an error and leave existing stops unchanged when the file is rejected
+    - Show an example of the expected CSV import format in the Delivery Stops section
+    - _Requirements: 15.2, 15.3, 15.4, 15.6_
+  - [x]* 27.3 Write unit tests for delivery stop CSV import
+    - Test successful parse and append-ready stop objects
+    - Test quoted addresses
+    - Test whole-file rejection for invalid rows and missing headers
+    - _Requirements: 15.1, 15.3, 15.4, 15.5_
+
+- [x] 28. Implement route details CSV export
+  - [x] 28.1 Preserve stop weight, duration, and arrival time on optimized route stops
+    - Copy weight and duration from the original delivery stop when parsing routes
+    - Keep arrival time from the optimization response
+    - _Requirements: 16.3_
+  - [x] 28.2 Add CSV export of calculated route details
+    - Export one row per assigned stop
+    - Include start point, vehicle name, stop sequence, address, weight, duration, arrival time, route distance, route duration, and the vehicle Google Maps link
+    - Provide an export control in the optimization results
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [x]* 28.3 Write unit tests for route details CSV export
+    - Test one row per stop
+    - Test that the vehicle map link is repeated on each of that vehicle's rows
+    - _Requirements: 16.2, 16.3, 16.4_
+
+- [x] 29. Move Google Maps links into Route Details
+  - [x] 29.1 Render each vehicle's map link inside its Route Details card
+    - Keep the clickable URL, Copy Link button, and copied confirmation
+    - Remove the separate Google Maps Navigation Links section
+    - _Requirements: 17.1, 17.2, 17.3, 17.4_
+
+- [ ] 30. Final checkpoint - Ensure CSV import, export, and Route Details links work
+  - Ensure all tests pass, ask the user if questions arise.

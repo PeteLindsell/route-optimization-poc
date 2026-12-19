@@ -12,6 +12,7 @@ import { optimizeRoutes, OptimizationError } from './services/optimization';
 import { GeocodingError } from './services/geocoding';
 import { useToast } from './hooks/useToast';
 import { saveFormData, loadFormData } from './services/localStorage';
+import { buildRouteDetailsCsv, downloadCsv } from './utils/csv';
 import type { Vehicle, DeliveryStop, Route } from './types';
 
 function App() {
@@ -101,8 +102,30 @@ function App() {
     setDeliveryStops((prev) => [...prev, stop]);
   };
 
+  const handleImportStops = (stops: DeliveryStop[]) => {
+    setDeliveryStops((prev) => [...prev, ...stops]);
+  };
+
   const handleRemoveStop = (id: string) => {
     setDeliveryStops((prev) => prev.filter((s) => s.id !== id));
+  };
+
+  const handleRemoveAllStops = () => {
+    setDeliveryStops([]);
+  };
+
+  const handleExportRoutes = () => {
+    if (!optimizedRoutes || optimizedRoutes.length === 0) {
+      return;
+    }
+
+    const csvText = buildRouteDetailsCsv({
+      routes: optimizedRoutes,
+      vehicles,
+      startPoint,
+    });
+    downloadCsv('optimized-routes.csv', csvText);
+    success('Route details exported to CSV.');
   };
 
   const handleOptimize = async () => {
@@ -264,7 +287,9 @@ function App() {
                 <DeliveryStopsForm
                   deliveryStops={deliveryStops}
                   onAddStop={handleAddStop}
+                  onImportStops={handleImportStops}
                   onRemoveStop={handleRemoveStop}
+                  onRemoveAllStops={handleRemoveAllStops}
                 />
               </section>
 
@@ -325,12 +350,21 @@ function App() {
                 </section>
 
                 <section>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center">
-                    <svg className="w-6 h-6 text-gray-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                    Route Details
-                  </h3>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <h3 className="text-xl font-bold text-gray-900 flex items-center">
+                      <svg className="w-6 h-6 text-gray-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                      </svg>
+                      Route Details
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={handleExportRoutes}
+                      className="inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all shadow-sm"
+                    >
+                      Export CSV
+                    </button>
+                  </div>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                     {optimizedRoutes.map((route, index) => {
                       // Get vehicle display name
@@ -388,14 +422,11 @@ function App() {
                             </ol>
                           </div>
                         )}
+                        <RouteLinks route={route} startPoint={startPoint} />
                       </div>
                       );
                     })}
                   </div>
-                </section>
-
-                <section>
-                  <RouteLinks routes={optimizedRoutes} startPoint={startPoint} vehicles={vehicles} />
                 </section>
               </div>
             )}
