@@ -14,6 +14,7 @@ dist-ssr
 
 # Wrangler local development
 .dev.vars
+.wrangler/
 
 # Service account keys (never commit these!)
 service-account-key.json
